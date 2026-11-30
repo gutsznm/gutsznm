@@ -4,7 +4,7 @@
   <br />
 
   <p align="center">
-    <em>Building Reliable Cloud Infrastructure & Applications</em>
+    <em>Building Reliable Infrastructure & Applications</em>
   </p>
 
   <br />
