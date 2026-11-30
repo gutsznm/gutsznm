@@ -6,7 +6,7 @@ const navLinks = [
   { label: "Tentang", href: "#about" },
   { label: "Proyek", href: "#projects" },
   { label: "Keahlian", href: "#skills" },
-  { label: "Sertifikasi", href: "#certificates" },
+  { label: "Sertifikat", href: "#certificates" },
   { label: "Kontak", href: "#contact" },
 ];
 
@@ -26,22 +26,21 @@ export default function Footer() {
             </a>
 
             <p className="mt-3 max-w-xs text-[14px] leading-[1.55] text-[#615d59]">
-              Software Engineer dengan fokus pada web development, backend,
-              dan cloud computing.
+              Junior Cloud & DevOps Engineer dengan dasar backend.
             </p>
 
             <a
               href="#contact"
               className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0075de] transition-colors hover:text-[#005bab]"
             >
-              Let&apos;s work together
+              Hubungi saya
               <FiArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
 
           {/* Navigation */}
           <div>
-            <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.125px] text-[#a39e98]">
+            <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.125px] text-[#615d59]">
               Explore
             </p>
 
@@ -60,7 +59,7 @@ export default function Footer() {
 
           {/* Social */}
           <div>
-            <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.125px] text-[#a39e98]">
+            <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.125px] text-[#615d59]">
               Connect
             </p>
 
@@ -97,7 +96,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="flex flex-col gap-2 pt-6 text-[13px] leading-[1.43] text-[#a39e98] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 pt-6 text-[13px] leading-[1.43] text-[#615d59] sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Deni Sahendra.</span>
 
           <div className="flex items-center gap-3">

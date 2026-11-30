@@ -3,19 +3,17 @@
 import { useEffect, useState } from "react";
 import { FiMenu, FiSend, FiX } from "react-icons/fi";
 
-interface HeaderProps {
-  activeSection?: string;
-}
-
 const navLinks = [
-  { name: "Home", href: "#", id: "home" },
-  { name: "Tentang", href: "#about", id: "about" },
+  { name: "Home", href: "#home", id: "home" },
   { name: "Proyek", href: "#projects", id: "projects" },
   { name: "Keahlian", href: "#skills", id: "skills" },
-  { name: "Sertifikasi", href: "#certificates", id: "certificates" },
+  { name: "Tentang", href: "#about", id: "about" },
+  { name: "Sertifikat", href: "#certificates", id: "certificates" },
+  { name: "Tulisan", href: "#articles", id: "articles" },
 ];
 
-export default function Header({ activeSection = "home" }: HeaderProps) {
+export default function Header() {
+  const [activeSection, setActiveSection] = useState("home");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -28,7 +26,23 @@ export default function Header({ activeSection = "home" }: HeaderProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleNavigation = (id: string) => {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+
+    document
+      .querySelectorAll("section[id]")
+      .forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const handleNavigation = () => {
     setIsMobileMenuOpen(false);
   };
 
@@ -51,7 +65,7 @@ export default function Header({ activeSection = "home" }: HeaderProps) {
                 <a
                   key={link.id}
                   href={link.href}
-                  onClick={() => handleNavigation(link.id)}
+                  onClick={handleNavigation}
                   className={`rounded-lg px-3 py-1.5 text-[14px] font-medium transition-colors ${
                     isActive
                       ? "bg-[#f6f5f4] text-[#0075de]"
@@ -68,7 +82,7 @@ export default function Header({ activeSection = "home" }: HeaderProps) {
           <div className="flex items-center gap-2">
             <a
               href="#contact"
-              onClick={() => handleNavigation("contact")}
+              onClick={handleNavigation}
               className="hidden items-center gap-1.5 rounded-full bg-[#0075de] px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#005bab] active:scale-[0.97] sm:inline-flex"
             >
               <FiSend className="h-3.5 w-3.5" />
@@ -106,7 +120,7 @@ export default function Header({ activeSection = "home" }: HeaderProps) {
                   <a
                     key={link.id}
                     href={link.href}
-                    onClick={() => handleNavigation(link.id)}
+                    onClick={handleNavigation}
                     className={`rounded-lg px-3 py-2.5 text-[15px] font-medium transition-colors ${
                       isActive
                         ? "bg-[#f6f5f4] text-[#0075de]"
@@ -122,7 +136,7 @@ export default function Header({ activeSection = "home" }: HeaderProps) {
             <div className="mt-3 border-t border-[#e6e6e6] pt-3">
               <a
                 href="#contact"
-                onClick={() => handleNavigation("contact")}
+                onClick={handleNavigation}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0075de] px-4 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[#005bab]"
               >
                 <FiSend className="h-3.5 w-3.5" />

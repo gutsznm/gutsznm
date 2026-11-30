@@ -2,25 +2,32 @@
 
 import React from "react";
 import {
+  SiExpress,
+  SiFastapi,
   SiGithubactions,
   SiGit,
-  SiGooglecloud,
   SiJavascript,
+  SiLaravel,
   SiMongodb,
   SiMysql,
   SiPostgresql,
+  SiPython,
   SiTypescript,
 } from "react-icons/si";
 import { FiArrowUpRight, FiCloud, FiCode, FiDatabase, FiGitBranch } from "react-icons/fi";
 
 const groups = [
   {
-    title: "Languages",
-    description: "Bahasa yang digunakan untuk membangun aplikasi dan service.",
+    title: "Backend",
+    description: "Bahasa dan framework yang dipakai di proyek.",
     icon: FiCode,
     items: [
+      { name: "Python", icon: <SiPython />, color: "#3776ab" },
+      { name: "FastAPI", icon: <SiFastapi />, color: "#009688" },
       { name: "TypeScript", icon: <SiTypescript />, color: "#3178c6" },
-      { name: "JavaScript", icon: <SiJavascript />, color: "#f7df1e" },
+      { name: "JavaScript", icon: <SiJavascript />, color: "#b59f00" },
+      { name: "Express", icon: <SiExpress />, color: "#31302e" },
+      { name: "Laravel", icon: <SiLaravel />, color: "#ff2d20" },
     ],
   },
   {
@@ -43,6 +50,9 @@ const groups = [
     ],
   },
 ];
+
+// Pindahkan ke skill utama setelah proyek fasenya selesai.
+const learning = ["Linux", "Docker", "Ansible"];
 
 export default function Skills() {
   return (
@@ -75,7 +85,7 @@ export default function Skills() {
                 <FiCloud className="h-5 w-5 text-sticker-sky" />
               </div>
 
-              <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.125px] text-white/50">
+              <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.125px] text-white/70">
                 Main Focus
               </p>
 
@@ -84,39 +94,25 @@ export default function Skills() {
               </h3>
 
               <p className="mt-3 max-w-md text-[15px] leading-[1.6] text-white/70">
-                Fokus pengembangan saya berada pada cloud computing,
-                deployment, automation, dan infrastructure.
+                Pernah dipakai: Google Cloud dan GitHub Actions. Dasar AWS
+                dipelajari lewat pelatihan.
               </p>
             </div>
 
-            <div className="grid gap-2 sm:grid-cols-3">
-              {[
-                {
-                  name: "Google Cloud",
-                  icon: <SiGooglecloud />,
-                  color: "#62aef0",
-                },
-                {
-                  name: "GitHub Actions",
-                  icon: <SiGithubactions />,
-                  color: "#2088ff",
-                },
-                {
-                  name: "Cloud Deployment",
-                  icon: <FiCloud />,
-                  color: "#d6b6f6",
-                },
-              ].map((item) => (
-                <div
-                  key={item.name}
-                  className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/6 px-4 py-4"
-                >
-                  <span style={{ color: item.color }}>{item.icon}</span>
-                  <span className="text-[13px] font-medium text-white/85">
-                    {item.name}
+            <div>
+              <p className="mb-3 text-[14px] font-medium text-white/80">
+                Sedang dipelajari
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {learning.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-lg border border-white/15 bg-white/6 px-4 py-2.5 text-[14px] font-medium text-white/90"
+                  >
+                    {item}
                   </span>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -135,8 +131,6 @@ export default function Skills() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#f6f5f4] text-[#0075de]">
                     <Icon className="h-5 w-5" />
                   </div>
-
-                  <FiArrowUpRight className="h-4 w-4 text-[#a39e98]" />
                 </div>
 
                 <h3 className="text-[20px] font-semibold leading-[1.4] tracking-[-0.125px] text-[#000000]">
@@ -175,7 +169,7 @@ export default function Skills() {
 
         {/* Bottom statement */}
         <div className="mt-8 flex flex-col gap-3 border-t border-[#e6e6e6] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[14px] leading-[1.43] text-[#a39e98]">
+          <p className="text-[14px] leading-[1.43] text-[#615d59]">
             Stack berkembang seiring kebutuhan project.
           </p>
 
