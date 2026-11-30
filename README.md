@@ -15,7 +15,7 @@
   <a href="https://gutsznm.github.io/gutsznm/">
     <img src="https://img.shields.io/badge/Portfolio-000000?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio" />
   </a>
-  <a href="mailto:denisahendra123@email.com">
+  <a href="mailto:denisahendra123@gmail.com">
     <img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
   </a>
 

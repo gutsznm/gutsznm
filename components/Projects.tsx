@@ -4,12 +4,12 @@ import React from "react";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import {
   SiExpress,
-  SiFlask,
+  SiFastapi,
   SiGooglecloud,
   SiLaravel,
   SiMongodb,
   SiNextdotjs,
-  SiPostgresql,
+  SiLeaflet,
   SiPython,
 } from "react-icons/si";
 
@@ -17,6 +17,8 @@ interface Project {
   number: string;
   title: string;
   description: string;
+  highlights: string[];
+  next: string;
   tags: string[];
   github: string;
   accent: string;
@@ -28,10 +30,77 @@ export default function Projects() {
   const projects: Project[] = [
     {
       number: "01",
+      title: "Infoin Lalin Report App",
+      description:
+        "Aplikasi full-stack untuk melaporkan dan memverifikasi kondisi lalu lintas di peta.",
+      highlights: [
+        "Autentikasi token dengan Laravel Sanctum",
+        "Laporan berlokasi dengan komentar dan verifikasi pengguna",
+        "Feature test untuk autentikasi dan laporan, plus dokumentasi OpenAPI",
+      ],
+      next: "Deploy di Linux, container, CI/CD, lalu monitoring.",
+      tags: ["Laravel", "Next JS", "Leaflet"],
+      github: "https://github.com/gutsznm/infoin-lalin",
+      accent: "#d6b6f6",
+      icon: <SiNextdotjs />,
+      visual: (
+        <div className="relative flex h-full min-h-57.5 flex-col overflow-hidden rounded-lg bg-[#f5eefb] p-5">
+          <div className="mb-4 flex items-center justify-between">
+            <span className="text-[12px] font-semibold text-[#391c57]">
+              INFOIN LALIN
+            </span>
+            <SiNextdotjs className="h-5 w-5 text-[#391c57]" />
+          </div>
+
+          <div className="relative min-h-36.25 flex-1 overflow-hidden rounded-lg border border-[#e3d5ee] bg-white">
+            <div className="absolute inset-0 opacity-30">
+              <div className="absolute left-8 top-6 h-3/4 w-1 rounded-full bg-[#d6b6f6]" />
+              <div className="absolute left-24 top-0 h-full w-1 rounded-full bg-[#d6b6f6]" />
+              <div className="absolute left-40 -top-4 h-full w-1 rounded-full bg-[#d6b6f6]" />
+              <div className="absolute right-12 top-0 h-full w-1 rounded-full bg-[#d6b6f6]" />
+            </div>
+
+            {[
+              "left-12 top-10",
+              "left-28 top-20",
+              "right-20 top-12",
+              "right-10 bottom-8",
+            ].map((position, index) => (
+              <span
+                key={index}
+                className={`absolute ${position} flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#d6b6f6] shadow-sm`}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#391c57]" />
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-3 flex gap-2">
+            <span className="rounded-full bg-white px-2 py-1 text-[11px] text-[#615d59]">
+              Razia
+            </span>
+            <span className="rounded-full bg-white px-2 py-1 text-[11px] text-[#615d59]">
+              Macet
+            </span>
+            <span className="rounded-full bg-white px-2 py-1 text-[11px] text-[#615d59]">
+              Banjir
+            </span>
+          </div>
+        </div>
+      ),
+    },
+    {
+      number: "02",
       title: "Gestura Backend API",
       description:
-        "Backend service untuk aplikasi penerjemah bahasa isyarat dengan fokus pada API, deployment, dan integrasi cloud.",
-      tags: ["Python", "Flask", "Google Cloud Run"],
+        "Backend penerjemah bahasa isyarat dua arah dari capstone Bangkit.",
+      highlights: [
+        "Endpoint video ke teks dan teks ke video",
+        "Inferensi dengan MediaPipe dan model Keras",
+        "Penyimpanan Google Cloud Storage dengan mode lokal untuk development",
+      ],
+      next: "Container production, readiness check, dan test API.",
+      tags: ["Python", "FastAPI", "Google Cloud Run"],
       github: "https://github.com/gutsznm/gestura-backend",
       accent: "#62aef0",
       icon: <SiGooglecloud />,
@@ -55,15 +124,15 @@ export default function Projects() {
                 </span>
                 <span className="text-white/50">→</span>
                 <span className="rounded-lg bg-white/10 px-3 py-2 font-mono text-xs">
-                  /predict
+                  /sign-to-text
                 </span>
               </div>
 
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                 <div className="h-full w-[72%] rounded-full bg-sticker-sky" />
               </div>
-              <p className="mt-2 font-mono text-[10px] text-white/45">
-                POST /api/v1/predict
+              <p className="mt-2 font-mono text-[12px] text-white/70">
+                POST /sign-to-text
               </p>
             </div>
           </div>
@@ -71,16 +140,22 @@ export default function Projects() {
       ),
     },
     {
-      number: "02",
+      number: "03",
       title: "Dkost Mranggen API",
       description:
-        "Backend service untuk platform booking kost yang menangani autentikasi, data pengguna, dan informasi properti.",
+        "Backend untuk platform booking kost.",
+      highlights: [
+        "Autentikasi JWT serta modul booking dan pembayaran",
+        "Validasi input, rate limit, dan Helmet",
+        "Test autentikasi dengan Jest dan dokumentasi Swagger",
+      ],
+      next: "Perluas test ke alur booking.",
       tags: ["JavaScript", "Express JS", "MongoDB"],
       github: "https://github.com/gutsznm/dkos-mranggen-clabs/tree/backend",
       accent: "#2a9d99",
       icon: <SiExpress />,
       visual: (
-        <div className="relative h-full min-h-57.5 overflow-hidden rounded-lg bg-[#eef7f6] p-5">
+        <div className="relative flex h-full min-h-57.5 flex-col justify-center overflow-hidden rounded-lg bg-[#eef7f6] p-5">
           <div className="mb-4 flex items-center justify-between">
             <span className="text-[12px] font-semibold text-sticker-teal">
               DKOST / DASHBOARD
@@ -117,69 +192,14 @@ export default function Projects() {
         </div>
       ),
     },
-    // {
-    //   number: "03",
-    //   title: "Infoin Lalin Report App",
-    //   description:
-    //     "Full-stack application untuk menerima dan menampilkan laporan kondisi lalu lintas dari pengguna.",
-    //   tags: ["Laravel", "Next JS", "PostgreSQL"],
-    //   github: "https://github.com/gutsznm/infoin-lalin",
-    //   accent: "#d6b6f6",
-    //   icon: <SiNextdotjs />,
-    //   visual: (
-    //     <div className="relative h-full min-h-[230px] overflow-hidden rounded-lg bg-[#f5eefb] p-5">
-    //       <div className="mb-4 flex items-center justify-between">
-    //         <span className="text-[12px] font-semibold text-[#391c57]">
-    //           INFOIN LALIN
-    //         </span>
-    //         <SiNextdotjs className="h-5 w-5 text-[#391c57]" />
-    //       </div>
-
-    //       <div className="relative h-[145px] overflow-hidden rounded-lg border border-[#e3d5ee] bg-white">
-    //         <div className="absolute inset-0 opacity-30">
-    //           <div className="absolute left-8 top-6 h-24 w-1 rounded-full bg-[#d6b6f6]" />
-    //           <div className="absolute left-24 top-0 h-36 w-1 rounded-full bg-[#d6b6f6]" />
-    //           <div className="absolute left-40 -top-4 h-40 w-1 rounded-full bg-[#d6b6f6]" />
-    //           <div className="absolute right-12 top-0 h-40 w-1 rounded-full bg-[#d6b6f6]" />
-    //         </div>
-
-    //         {[
-    //           "left-12 top-10",
-    //           "left-28 top-20",
-    //           "right-20 top-12",
-    //           "right-10 bottom-8",
-    //         ].map((position, index) => (
-    //           <span
-    //             key={index}
-    //             className={`absolute ${position} flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#d6b6f6] shadow-sm`}
-    //           >
-    //             <span className="h-1.5 w-1.5 rounded-full bg-[#391c57]" />
-    //           </span>
-    //         ))}
-    //       </div>
-
-    //       <div className="mt-3 flex gap-2">
-    //         <span className="rounded-full bg-white px-2 py-1 text-[9px] text-[#615d59]">
-    //           Razia
-    //         </span>
-    //         <span className="rounded-full bg-white px-2 py-1 text-[9px] text-[#615d59]">
-    //           Macet
-    //         </span>
-    //         <span className="rounded-full bg-white px-2 py-1 text-[9px] text-[#615d59]">
-    //           Banjir
-    //         </span>
-    //       </div>
-    //     </div>
-    //   ),
-    // },
   ];
 
   const getTechIcon = (tag: string) => {
     switch (tag.toLowerCase()) {
       case "python":
         return <SiPython />;
-      case "flask":
-        return <SiFlask />;
+      case "fastapi":
+        return <SiFastapi />;
       case "google cloud run":
         return <SiGooglecloud />;
       case "javascript":
@@ -192,8 +212,8 @@ export default function Projects() {
         return <SiLaravel />;
       case "next js":
         return <SiNextdotjs />;
-      case "postgresql":
-        return <SiPostgresql />;
+      case "leaflet":
+        return <SiLeaflet />;
       default:
         return null;
     }
@@ -213,13 +233,13 @@ export default function Projects() {
             </h2>
 
             <p className="mt-4 text-base leading-[1.6] text-[#615d59]">
-              Beberapa proyek yang merepresentasikan pengalaman saya dalam
-              backend development, full-stack application, dan cloud.
+              Apa yang dibangun, bagaimana mengujinya, dan langkah berikutnya untuk
+              setiap proyek.
             </p>
           </div>
 
           <span className="shrink-0 self-start rounded-full bg-[#f6f5f4] px-3 py-1.5 text-[12px] font-semibold text-[#615d59] md:self-auto">
-            3 Projects
+            {projects.length} Projects
           </span>
         </div>
 
@@ -264,6 +284,19 @@ export default function Projects() {
                       {project.description}
                     </p>
 
+                    <ul className="mt-4 list-disc space-y-1.5 pl-5 text-[15px] leading-[1.5] text-[#31302e]">
+                      {project.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+
+                    <p className="mt-4 text-[14px] leading-[1.5] text-[#615d59]">
+                      <strong className="font-semibold text-[#31302e]">
+                        Berikutnya:
+                      </strong>{" "}
+                      {project.next}
+                    </p>
+
                     <div className="mt-6 flex flex-wrap gap-2">
                       {project.tags.map((tag) => (
                         <span
@@ -280,7 +313,7 @@ export default function Projects() {
                   </div>
 
                   <div className="mt-8 flex items-center justify-between border-t border-[#e6e6e6] pt-5">
-                    <span className="text-[13px] text-[#a39e98]">
+                    <span className="text-[13px] text-[#615d59]">
                       View source code
                     </span>
 

@@ -5,22 +5,22 @@ import { FiCloud, FiCode, FiTarget } from "react-icons/fi";
 const highlights = [
   {
     icon: FiCode,
-    title: "Software Engineering",
-    desc: "Membangun aplikasi web dan API dengan struktur yang rapi, responsif, dan mudah dikembangkan.",
+    title: "Backend",
+    desc: "Membangun API dengan FastAPI, Express, dan Laravel, lengkap dengan dokumentasi.",
     accent: "#62aef0",
     rotate: "-rotate-2",
   },
   {
     icon: FiCloud,
-    title: "Cloud Computing",
-    desc: "Mempelajari deployment, containerization, dan infrastruktur cloud untuk aplikasi yang reliable.",
+    title: "Cloud",
+    desc: "Belajar Google Cloud di Bangkit 2024 dan dasar AWS lewat pelatihan Dicoding.",
     accent: "#d6b6f6",
     rotate: "rotate-1",
   },
   {
     icon: FiTarget,
-    title: "Ready to Grow",
-    desc: "Terbuka untuk berkontribusi dalam tim, belajar dari pengalaman, dan berkembang bersama tim.",
+    title: "Infrastruktur",
+    desc: "Sedang memperdalam Linux, Docker, dan Ansible dengan praktik langsung.",
     accent: "#2a9d99",
     rotate: "-rotate-1",
   },
@@ -44,9 +44,9 @@ export default function About() {
             </h2>
 
             <p className="mt-5 max-w-110 text-base leading-[1.6] text-[#615d59]">
-              Fresh graduate Informatika yang berfokus pada software engineering
-              dan cloud computing. Saya senang membangun sesuatu dari backend,
-              API, hingga deployment dan infrastructure.
+              Fresh graduate Informatika yang berfokus ke cloud dan DevOps,
+              dengan dasar backend. Saya suka memahami sistem dari API sampai
+              cara menjalankan dan memulihkannya.
             </p>
 
             {/* Decorative note */}
@@ -84,11 +84,11 @@ export default function About() {
 
                     <div>
                       <div className="mb-1 flex items-center gap-2">
-                        <span className="text-[12px] font-semibold text-[#a39e98]">
+                        <span className="text-[12px] font-semibold text-[#615d59]">
                           0{index + 1}
                         </span>
                         <span className="h-1 w-1 rounded-full bg-[#a39e98]" />
-                        <span className="text-[12px] font-medium text-[#a39e98]">
+                        <span className="text-[12px] font-medium text-[#615d59]">
                           Focus
                         </span>
                       </div>
@@ -111,7 +111,7 @@ export default function About() {
         {/* Bottom facts */}
         <div className="mt-14 grid border-y border-[#e6e6e6] sm:grid-cols-3">
           <div className="border-b border-[#e6e6e6] px-1 py-5 sm:border-b-0 sm:border-r sm:px-5">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.125px] text-[#a39e98]">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.125px] text-[#615d59]">
               Education
             </p>
             <p className="mt-1 text-[15px] font-medium text-[#31302e]">
@@ -120,7 +120,7 @@ export default function About() {
           </div>
 
           <div className="border-b border-[#e6e6e6] px-1 py-5 sm:border-b-0 sm:border-r sm:px-5">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.125px] text-[#a39e98]">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.125px] text-[#615d59]">
               Specialization
             </p>
             <p className="mt-1 text-[15px] font-medium text-[#31302e]">
@@ -129,7 +129,7 @@ export default function About() {
           </div>
 
           <div className="px-1 py-5 sm:px-5">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.125px] text-[#a39e98]">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.125px] text-[#615d59]">
               Experience
             </p>
             <p className="mt-1 text-[15px] font-medium text-[#31302e]">

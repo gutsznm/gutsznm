@@ -2,27 +2,28 @@
 
 import Image from "next/image";
 import { FaAws } from "react-icons/fa6";
-import { FiAward, FiFolder } from "react-icons/fi";
+import { FiFileText, FiFolder } from "react-icons/fi";
 import { SiGooglecloud, SiNextdotjs } from "react-icons/si";
+import { basePath, site } from "@/lib/site";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-[#213183] bg-[#213183] px-6 pb-16 pt-28 text-white sm:px-12 md:px-16 md:pb-20 md:pt-32">
+    <section id="home" className="relative overflow-hidden border-b border-[#213183] bg-[#213183] px-6 pb-16 pt-28 text-white sm:px-12 md:px-16 md:pb-20 md:pt-32">
       <div className="mx-auto grid max-w-270 items-center gap-10 lg:grid-cols-[1fr_400px] lg:gap-16">
         {/* Content */}
         <div>
           <h1 className="mb-6 max-w-2xl text-[44px] font-bold leading-[1.04] tracking-[-1.5px] sm:text-[54px] sm:tracking-[-1.875px] lg:text-[64px] lg:leading-none lg:tracking-[-2.125px]">
             Deni Sahendra.
             <br />
-            <span className="text-sticker-sky">Software Engineer</span>
+            <span className="text-sticker-sky">Junior Cloud</span>
             <br />
-            & <span className="text-sticker-purple">Cloud Enthusiast.</span>
+            & <span className="text-sticker-purple">DevOps Engineer.</span>
           </h1>
 
           <p className="mb-7 max-w-140 text-base leading-normal text-white/80">
-            Alumnus Bangkit 2024 spesialisasi Cloud Computing dengan 10
-            sertifikasi di bidang Google Cloud, AWS, Back-End, & Web
-            Engineering.
+            Fresh graduate Informatika dan alumnus Bangkit 2024 Cloud Computing.
+            Saya membangun backend API dan sedang memperdalam Linux, Docker, dan
+            automasi. Terbuka untuk IT Infrastructure dan Technical Support.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -31,15 +32,17 @@ export default function Hero() {
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0075de] px-5 py-2.5 text-base font-medium leading-normal text-white transition-colors hover:bg-[#005bab] active:scale-[0.97]"
             >
               <FiFolder className="h-4 w-4" />
-              Lihat 3 Proyek
+              Lihat Proyek
             </a>
 
             <a
-              href="#certificates"
+              href={site.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-base font-medium leading-normal text-black transition-all hover:bg-[#f6f5f4] active:scale-[0.97]"
             >
-              <FiAward className="h-4 w-4 text-[#0075de]" />
-              10 Sertifikat
+              <FiFileText className="h-4 w-4 text-[#0075de]" />
+              Lihat CV
             </a>
           </div>
         </div>
@@ -63,12 +66,12 @@ export default function Hero() {
 
           <div className="absolute right-4 top-20 z-10 w-67.5 -rotate-3 overflow-hidden rounded-xl border border-white/20 bg-white shadow-[0_4px_18px_rgba(0,0,0,0.08)]">
             <Image
-              src="/profile-card.jpeg"
+              src={`${basePath}/profile-card.jpeg`}
               alt="Deni Sahendra"
               width={400}
               height={400}
               priority
-              className="block w-full"
+              className="block h-70 w-full origin-[55%_70%] scale-140 object-cover object-[55%_100%]"
             />
           </div>
         </div>
@@ -77,24 +80,19 @@ export default function Hero() {
       {/* Tech Stack */}
       <div className="mx-auto mt-12 max-w-270 border-t border-white/10 pt-5">
         <div className="flex flex-wrap items-center gap-2 text-xs text-white/65">
-          <span className="rounded-sm bg-white/10 px-2.5 py-1">
-            TypeScript & JavaScript
-          </span>
-          <span className="rounded-sm bg-white/10 px-2.5 py-1">
-            GCP
-          </span>
-          <span className="rounded-sm bg-white/10 px-2.5 py-1">
-            GitHub Actions CI/CD
-          </span>
-          <span className="rounded-sm bg-white/10 px-2.5 py-1">
-            PostgreSQL & MySQL
-          </span>
-          <span className="rounded-sm bg-white/10 px-2.5 py-1">
-            MongoDB
-          </span>
-          <span className="rounded-sm bg-white/10 px-2.5 py-1">
-            Git
-          </span>
+          {[
+            "Google Cloud",
+            "Python & FastAPI",
+            "Node.js & Express",
+            "Laravel",
+            "PostgreSQL & MySQL",
+            "MongoDB",
+            "GitHub Actions",
+          ].map((tech) => (
+            <span key={tech} className="rounded-sm bg-white/10 px-2.5 py-1">
+              {tech}
+            </span>
+          ))}
         </div>
       </div>
     </section>

@@ -1,9 +1,8 @@
 name: Deploy Next.js to S3
 
+# Manual sampai secret AWS diisi. Deploy utama ada di pages.yml.
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   deploy:
